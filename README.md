@@ -6,7 +6,7 @@ PrivacySanitizer is a powerful command-line tool that protects your identity by 
 
 [![Author: zomurb](https://img.shields.io/badge/Author-zomurb-pink.svg)](https://github.com/zomurb)
 [![Language: Python](https://img.shields.io/badge/Language-Python-blue.svg)](https://www.python.org/)
-[![Telegram](https://img.shields.io/badge/Telegram-Contact-blue.svg)](https://t.me/zomurb)
+[![AI: Mediapipe](https://img.shields.io/badge/AI-Mediapipe-green.svg)](https://mediapipe.dev/)
 
 ---
 
@@ -19,39 +19,80 @@ PrivacySanitizer is a powerful command-line tool that protects your identity by 
 ## 🇺🇸 English Version
 
 ### 🚀 Why PrivacySanitizer?
-When you post a photo, you often share more than just an image. EXIF data contains your **exact GPS coordinates**, device info, and timestamps. Moreover, strangers' faces in the background can lead to privacy violations. PrivacySanitizer fixes this in one click.
+Every time you share a photo, you might be leaking your **home address** (via GPS tags), your **phone model**, and the **faces of innocent bystanders**. PrivacySanitizer is a one-stop solution to clean your media for safe public sharing.
 
 ### ✨ Key Features
-- **AI Face Detection:** Uses Mediapipe to find and blur faces automatically.
-- **Metadata Stripping:** Removes all EXIF tags (GPS, Camera Model, Software).
-- **Quality Preservation:** Keeps the image sharp while protecting privacy.
-- **Batch Processing Ready:** Easily integrated into scripts for bulk cleaning.
+- **AI Face Detection:** Automatically identifies all human faces and applies a Gaussian blur.
+- **Deep Metadata Stripping:** Deletes EXIF, IPTC, and XMP data (GPS, timestamps, device IDs).
+- **No Data Leakage:** Processes everything locally on your machine. No cloud, no uploads.
 
-### 🛠 Installation & Usage
-1. Clone the repo.
-2. Setup environment:
-   ```bash
-   python -m venv venv
-   .\venv\Scripts\activate
-   pip install opencv-python mediapipe Pillow numpy
-   ```
-3. Run the tool:
-   ```bash
-   python psan.py <path-to-image.jpg>
-   ```
+### 💻 Command Line Interface
+
+| Argument | Description |
+| :--- | :--- |
+| `input` | Path to your image (JPG/PNG). |
+| `--output` | Specify a custom name for the clean file. |
+| `--no-blur` | Skip face detection and only remove metadata. |
+| `--keep-metadata`| Blur faces but keep the EXIF data (not recommended). |
+
+### 🛠 Examples
+
+**1. Standard Cleaning (Recommended):**
+*Removes all metadata and blurs all detected faces.*
+```bash
+python psan.py my_photo.jpg
+```
+
+**2. Metadata Only:**
+*Keeps faces visible but strips GPS and device info.*
+```bash
+python psan.py my_photo.jpg --no-blur
+```
+
+**3. Custom Output:**
+```bash
+python psan.py vacation.jpg --output public_ready.jpg
+```
 
 ---
 
 ## 🇷🇺 Русская Версия
 
 ### 🚀 Зачем нужен PrivacySanitizer?
-Публикуя фото, вы часто делитесь лишним. Данные EXIF содержат ваши **точные GPS-координаты**, инфо об устройстве и время съемки. Кроме того, лица случайных людей на фоне могут нарушать приватность. PrivacySanitizer решает эти проблемы одним кликом.
+Каждый раз, когда вы выкладываете фото, вы можете случайно раскрыть свой **домашний адрес** (через GPS-метки), **модель телефона** и **лица случайных прохожих**. PrivacySanitizer — это универсальное решение для подготовки ваших медиафайлов к безопасной публикации.
 
 ### ✨ Основные фичи
-- **AI Детекция Лиц:** Использует нейросеть Mediapipe для автоматического размытия лиц.
-- **Очистка Метаданных:** Полное удаление EXIF-тегов (GPS, модель камеры, софт).
-- **Сохранение Качества:** Оставляет изображение четким, защищая только приватные зоны.
-- **Работа из терминала:** Идеально подходит для автоматизации и быстрой очистки.
+- **AI Детекция Лиц:** Автоматически находит все лица на фото и накладывает размытие (Gaussian Blur).
+- **Глубокая очистка метаданных:** Полное удаление тегов EXIF, IPTC и XMP (координаты, время, ID устройства).
+- **Локальная обработка:** Все вычисления происходят на вашем компьютере. Никаких облаков и утечек.
+
+### 💻 Инструкция по применению
+
+| Аргумент | Описание |
+| :--- | :--- |
+| `input` | Путь к вашему фото (JPG/PNG). |
+| `--output` | Задать свое имя для очищенного файла. |
+| `--no-blur` | Пропустить размытие лиц (только очистка данных). |
+| `--keep-metadata`| Размыть лица, но оставить метаданные (не рекомендуется). |
+
+### 🛠 Примеры команд
+
+**1. Полная очистка (Рекомендуется):**
+*Удаляет все скрытые данные и замазывает лица.*
+```bash
+python psan.py foto.jpg
+```
+
+**2. Только удаление данных:**
+*Лица останутся четкими, но GPS и инфо о телефоне будут стерты.*
+```bash
+python psan.py foto.jpg --no-blur
+```
+
+**3. Сохранение под другим именем:**
+```bash
+python psan.py secret.jpg --output ready_to_post.jpg
+```
 
 ---
 
